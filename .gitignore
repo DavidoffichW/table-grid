@@ -1,0 +1,12 @@
+/.venv/
+/.work/
+/.cache/
+/benchmark-cache/
+/.ipynb_checkpoints/
+__pycache__/
+*.py
+*.pyc
+*.pt
+*.pth
+*.safetensors
+*.tar.gz
