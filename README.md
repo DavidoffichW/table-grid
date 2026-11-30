@@ -26,8 +26,10 @@ python3.12 -m venv .venv
 .venv/bin/python -m jupyterlab table_grid.ipynb
 ```
 
-Use the environment's Python 3 kernel and select **Restart Kernel and Run All Cells**. The default smoke run uses 48 generated crops and one training epoch per neural method. It checks the complete generated-data path without accessing the external benchmark. For a local crop, run `infer_table("my-table.png", method="M4")` after fitting. Smoke weights are useful for testing the interface.
+Use the environment's Python 3 kernel. Keep `MODE = "SMOKE"` and leave the three external switches false. Select **Restart Kernel and Run All Cells**. Smoke uses 48 generated crops and one training epoch to exercise the integration. For a local crop, call `infer_table("my-table.png", method="M4")` after fitting.
 
-Set `MODE = "full"` for 4,000 training, 800 validation, and 800 internal test crops. The four-thread CPU probe estimates the cost before full fitting. Allow for hours and a multi-GiB environment. Two hours per fit and eight hours for the neural fitting cycle are abort limits. Runtime and memory depend on the workstation. Leave `RUN_EXTERNAL = False` for development. The [external evaluation section](table_grid.ipynb) gives the pinned PubTables-1M test-only acquisition procedure, integrity checks, and isolation rules. The two optional archives total about 2.72 GB.
+For the full generated-data study, set `MODE = "FULL"`, leave all three external switches false, save, and restart and run all cells. Full mode uses 4,000 training, 800 validation, and 800 internal test crops. Its four-thread CPU probe estimates cost before full fitting. Allow for hours and a multi-GiB environment. Two hours per fit and eight hours for the neural fitting cycle are abort limits. Checkpoints and histories go to local `artifacts/`.
 
-Current evidence covers the local smoke run. Full multi-seed training and external comparisons are pending. The notebook cites the dataset and methods. The implementation was developed with AI assistance.
+After reviewing the dataset terms and protocol, follow the notebook's external evaluation section. The two pinned structure-test archives total about 2.72 GB. Use local archives or enable `DOWNLOAD_EXTERNAL` for that run. Default runs use generated data only. [PubTables-1M](https://huggingface.co/datasets/bsmock/pubtables-1m)
+
+The current notebook is unexecuted. Training, timing and external results for this revision are pending. The notebook cites the dataset and methods. The implementation was developed with AI assistance.
