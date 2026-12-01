@@ -35,4 +35,12 @@ Use the environment's Python 3 kernel. Save your settings, then select **Restart
 
 Local run folders hold numeric model state, fit metadata, frozen references, and decoded predictions. Older runs without a matching completed manifest require a fresh fit. Missing state, archives, or review decisions stop the relevant path.
 
-The current notebook is unexecuted. Training, timing and external results for this revision are pending. The notebook cites the dataset and methods. The implementation was developed with AI assistance.
+## What happened
+
+The notebook shows the completed three-seed CPU study. Its editable default is still the small smoke run. The full generated experiment took about 77 minutes on the measured Windows workstation.
+
+At the primary seed, the CNN teacher scored 0.767 mean separator F1 on 800 generated crops, compared with 0.514 for logistic regression. On 168 separately reviewed PubTables-1M crops the scores fell to 0.215 and 0.125. The teacher covered 82.1% of those crops, below the study's 90% transfer threshold. None of the methods recovered an exact grid on that cohort.
+
+The distilled student used 18.3% of the teacher's parameters. Its generated score was close to the same-size student trained directly. On the external cohort, it scored 0.033 F1 lower than that student. The notebook includes paired intervals, failure examples, and the measured CPU latency comparison.
+
+Saved runs check exact protocol and runtime identity. To restore the displayed fit locally, use its archived execution source. Use the checked-in notebook for a fresh fit. The notebook cites the dataset and methods. The implementation was developed with AI assistance.
