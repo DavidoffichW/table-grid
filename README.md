@@ -26,10 +26,13 @@ python3.12 -m venv .venv
 .venv/bin/python -m jupyterlab table_grid.ipynb
 ```
 
-Use the environment's Python 3 kernel. Keep `MODE = "SMOKE"` and leave the three external switches false. Select **Restart Kernel and Run All Cells**. Smoke uses 48 generated crops and one training epoch to exercise the integration. For a local crop, call `infer_table("my-table.png", method="M4")` after fitting.
+Use the environment's Python 3 kernel. Save your settings, then select **Restart Kernel and Run All Cells**.
 
-For the full generated-data study, set `MODE = "FULL"`, leave all three external switches false, save, and restart and run all cells. Full mode uses 4,000 training, 800 validation, and 800 internal test crops. Its four-thread CPU probe estimates cost before full fitting. Allow for hours and a multi-GiB environment. Two hours per fit and eight hours for the neural fitting cycle are abort limits. Checkpoints and histories go to local `artifacts/`.
+- **Fresh smoke.** Set `MODE = "SMOKE"`, `SAVED_RUN = None`, `RUN_EXTERNAL = False`, and `DATA_TERMS_REVIEWED = False`. Smoke uses 48 generated crops and one epoch.
+- **Fresh full study.** Change only `MODE` to `"FULL"`. Full mode uses 4,000 training, 800 validation, and 800 internal test crops. Bounded teacher and student probes estimate the schedule before full fitting. Allow for hours of CPU work. The limits are two hours per fit and eight hours per neural cycle.
+- **Generated evaluation only.** Set `MODE` to the saved run's mode and set `SAVED_RUN` to its printed folder, such as `"artifacts/full-abc123"`. Keep both external flags false. The folder must contain a completed `run.json` from the same notebook protocol and compatible runtime. For a local crop, call `infer_table("my-table.png", method="M4")` after the fit or load.
+- **External evaluation only.** Use a saved `FULL` run. Review the dataset terms, acquire the two pinned test archives separately, and place them in `benchmark-cache/`. Set `RUN_EXTERNAL = True` and `DATA_TERMS_REVIEWED = True`, then restart and run all cells. Complete the prediction-blind review template as described in the notebook and rerun the external cell or restart with the same saved fit. [PubTables-1M](https://huggingface.co/datasets/bsmock/pubtables-1m)
 
-After reviewing the dataset terms and protocol, follow the notebook's external evaluation section. The two pinned structure-test archives total about 2.72 GB. Use local archives or enable `DOWNLOAD_EXTERNAL` for that run. Default runs use generated data only. [PubTables-1M](https://huggingface.co/datasets/bsmock/pubtables-1m)
+Local run folders hold numeric model state, fit metadata, frozen references, and decoded predictions. Older runs without a matching completed manifest require a fresh fit. Missing state, archives, or review decisions stop the relevant path.
 
 The current notebook is unexecuted. Training, timing and external results for this revision are pending. The notebook cites the dataset and methods. The implementation was developed with AI assistance.
